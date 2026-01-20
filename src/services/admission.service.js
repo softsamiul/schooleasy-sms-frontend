@@ -6,3 +6,11 @@ export const applyAdmission = (schoolCode, data) => {
     body: JSON.stringify(data)
   });
 };
+
+export const getAdmissions = (token) => {
+  return apiRequest("/admissions", {
+    headers: {
+      Authorization: `Bearer ${token}`
+    }
+  });
+};
