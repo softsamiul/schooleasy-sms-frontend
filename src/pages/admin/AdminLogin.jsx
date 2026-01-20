@@ -1,13 +1,12 @@
 import { useState } from "react";
 import { useAuth } from "../../context/AuthContext";
 
-console.log(useAuth);
-
 const AdminLogin = () => {
   const { login } = useAuth();
 
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
+  const [role, setRole] = useState("ADMIN"); // default role
   const [error, setError] = useState(null);
   const [loading, setLoading] = useState(false);
 
@@ -17,8 +16,9 @@ const AdminLogin = () => {
     setLoading(true);
 
     try {
-      await login(email, password);
-      alert("Login successful"); // redirect later
+      // role is collected here (we'll wire it to backend next)
+      await login(role, email, password);
+      alert(`Login successful as ${role}`);
     } catch (err) {
       setError(err.message);
     } finally {
@@ -32,10 +32,27 @@ const AdminLogin = () => {
         onSubmit={handleSubmit}
         className="bg-white p-6 rounded shadow w-full max-w-sm"
       >
-        <h2 className="text-xl font-bold mb-4 text-center">
-          Admin Login
+        <h2 className="text-2xl font-bold mb-2 text-center">
+          Login to your account
         </h2>
+        <p className="text-center mb-4 text-gray-600">
+          School management made simple!
+        </p>
 
+        {/* Role Dropdown */}
+        <div className="mb-3">
+          <label className="block text-sm font-medium mb-1">Login as</label>
+          <select
+            value={role}
+            onChange={(e) => setRole(e.target.value)}
+            className="w-full p-2 border rounded"
+          >
+            <option value="STUDENT">Student</option>
+            <option value="TEACHER">Teacher</option>
+            <option value="ADMIN">Admin</option>
+          </select>
+        </div>
+        {/* Email */}
         <input
           type="email"
           placeholder="Email"
@@ -45,6 +62,7 @@ const AdminLogin = () => {
           required
         />
 
+        {/* Password */}
         <input
           type="password"
           placeholder="Password"
@@ -54,16 +72,12 @@ const AdminLogin = () => {
           required
         />
 
-        {error && (
-          <p className="text-red-600 text-sm mb-3">
-            {error}
-          </p>
-        )}
+        {error && <p className="text-red-600 text-sm mb-3">{error}</p>}
 
         <button
           type="submit"
           disabled={loading}
-          className="w-full bg-blue-600 text-white py-2 rounded hover:bg-blue-700"
+          className="w-full bg-blue-600 text-white py-2 rounded hover:bg-blue-700 disabled:opacity-50"
         >
           {loading ? "Logging in..." : "Login"}
         </button>

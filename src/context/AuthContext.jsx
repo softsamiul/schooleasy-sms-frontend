@@ -5,12 +5,10 @@ const AuthContext = createContext();
 
 export const AuthProvider = ({ children }) => {
   const [user, setUser] = useState(null);
-  const [token, setToken] = useState(
-    localStorage.getItem("token")
-  );
+  const [token, setToken] = useState(localStorage.getItem("token"));
 
-  const login = async (email, password) => {
-    const res = await loginApi(email, password);
+  const login = async (role, email, password) => {
+    const res = await loginApi(role, email, password);
     setUser(res.user);
     setToken(res.accessToken);
     localStorage.setItem("token", res.accessToken);
@@ -23,9 +21,7 @@ export const AuthProvider = ({ children }) => {
   };
 
   return (
-    <AuthContext.Provider
-      value={{ user, token, login, logout }}
-    >
+    <AuthContext.Provider value={{ user, token, login, logout }}>
       {children}
     </AuthContext.Provider>
   );

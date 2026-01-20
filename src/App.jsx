@@ -6,24 +6,22 @@ import AdminLayout from "./pages/admin/AdminLayout";
 import AdminDashboard from "./pages/admin/AdminDashboard";
 import ProtectedRoute from "./components/ProtectedRoute";
 import AdminAdmissions from "./pages/admin/AdminAdmissions";
-
+import Home from "./components/Home/Home";
 
 function App() {
   return (
     <BrowserRouter>
       <Routes>
-        {/* Public routes */}
-        <Route path="/" element={<div>Home</div>} />
+
+        {/* ✅ PUBLIC ROUTES */}
+        <Route path="/" element={<Home />} />
+        <Route path="/login" element={<AdminLogin />} />
         <Route
           path="/admission/:schoolCode"
           element={<AdmissionPage />}
         />
-        <Route
-          path="/admin/login"
-          element={<AdminLogin />}
-        />
 
-        {/* Protected admin routes */}
+        {/* 🔒 PROTECTED ADMIN ROUTES */}
         <Route
           path="/admin"
           element={
@@ -36,8 +34,12 @@ function App() {
             path="dashboard"
             element={<AdminDashboard />}
           />
-          <Route path="admissions" element={<AdminAdmissions />} />
+          <Route
+            path="admissions"
+            element={<AdminAdmissions />}
+          />
         </Route>
+
       </Routes>
     </BrowserRouter>
   );
