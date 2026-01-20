@@ -1,12 +1,14 @@
 import { useState } from "react";
 import { useAuth } from "../../context/AuthContext";
+import { useNavigate } from "react-router-dom";
 
 const AdminLogin = () => {
   const { login } = useAuth();
+  const navigate = useNavigate();
 
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
-  const [role, setRole] = useState("ADMIN"); // default role
+  const [role, setRole] = useState("ADMIN");
   const [error, setError] = useState(null);
   const [loading, setLoading] = useState(false);
 
@@ -16,11 +18,10 @@ const AdminLogin = () => {
     setLoading(true);
 
     try {
-      // role is collected here (we'll wire it to backend next)
       await login(role, email, password);
-      alert(`Login successful as ${role}`);
+      navigate("/dashboard"); // ✅ redirect
     } catch (err) {
-      setError(err.message);
+      setError(err.message || "Invalid credentials");
     } finally {
       setLoading(false);
     }
@@ -39,7 +40,7 @@ const AdminLogin = () => {
           School management made simple!
         </p>
 
-        {/* Role Dropdown */}
+        {/* Role */}
         <div className="mb-3">
           <label className="block text-sm font-medium mb-1">Login as</label>
           <select
@@ -52,7 +53,7 @@ const AdminLogin = () => {
             <option value="ADMIN">Admin</option>
           </select>
         </div>
-        {/* Email */}
+
         <input
           type="email"
           placeholder="Email"
@@ -62,7 +63,6 @@ const AdminLogin = () => {
           required
         />
 
-        {/* Password */}
         <input
           type="password"
           placeholder="Password"

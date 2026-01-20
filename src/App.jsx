@@ -12,34 +12,26 @@ function App() {
   return (
     <BrowserRouter>
       <Routes>
-
         {/* ✅ PUBLIC ROUTES */}
         <Route path="/" element={<Home />} />
         <Route path="/login" element={<AdminLogin />} />
-        <Route
-          path="/admission/:schoolCode"
-          element={<AdmissionPage />}
-        />
+        <Route path="/admission/:schoolCode" element={<AdmissionPage />} />
 
         {/* 🔒 PROTECTED ADMIN ROUTES */}
         <Route
-          path="/admin"
+          path="/dashboard"
           element={
             <ProtectedRoute>
               <AdminLayout />
             </ProtectedRoute>
           }
         >
-          <Route
-            path="dashboard"
-            element={<AdminDashboard />}
-          />
-          <Route
-            path="admissions"
-            element={<AdminAdmissions />}
-          />
-        </Route>
+          {/* default page: /dashboard */}
+          <Route index element={<AdminDashboard />} />
 
+          {/* /dashboard/admissions */}
+          <Route path="admissions" element={<AdminAdmissions />} />
+        </Route>
       </Routes>
     </BrowserRouter>
   );
