@@ -83,7 +83,8 @@ export default function Home() {
         </ul>
 
         <footer className="mt-6 text-xs text-gray-500">
-          © {new Date().getFullYear()} SchoolEasy — Prototype
+          © {new Date().getFullYear()} SchoolEasy — Prototype - Made with ❤️ by
+          Samiul Islam
         </footer>
       </section>
 
