@@ -1,5 +1,6 @@
 import React from "react";
 import logo from "../../assets/polladanga-mabtab-logo.webp";
+import { NavLink } from "react-router-dom";
 
 export default function Home() {
   return (
@@ -48,6 +49,12 @@ export default function Home() {
           >
             Coming Soon
           </button>
+          <NavLink
+            to="/login"
+            className="x-6 py-2 px-4 rounded-md bg-indigo-600 text-white font-medium shadow hover:scale-[1.02] transition-transform"
+          >
+            Login
+          </NavLink>
           <a
             href="#"
             className="text-indigo-600 hover:underline text-sm"
