@@ -55,7 +55,7 @@
 // export default AdminLayout;
 
 import { Outlet, NavLink } from "react-router-dom";
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { useAuth } from "../../context/AuthContext";
 import {
   LayoutDashboard,
@@ -70,15 +70,28 @@ import {
   HelpCircle,
   User,
 } from "lucide-react";
+import AcademicYearSelector from "../../components/AcademicYearSelector";
+import { getActiveAcademicYear } from "../../services/academicYear.service";
 
 const AdminLayout = () => {
   const { logout, token, user } = useAuth();
-
+  const [activeYear, setActiveYear] = useState(null);
   const [openStudents, setOpenStudents] = useState(false);
+
   const [openAdmissions, setOpenAdmissions] = useState(false);
   const [openFees, setOpenFees] = useState(false);
   const [openStaff, setOpenStaff] = useState(false);
   const [openProfile, setOpenProfile] = useState(false);
+
+  useEffect(() => {
+    getActiveAcademicYear()
+      .then((res) => {
+        setActiveYear(res);
+      })
+      .catch(() => {
+        setActiveYear(null);
+      });
+  }, []);
 
   const DropdownArrow = ({ open }) =>
     open ? (
@@ -87,7 +100,7 @@ const AdminLayout = () => {
       <ChevronRight size={16} className="opacity-70" />
     );
 
-  console.log("user", token);
+  // console.log("user", token);
 
   return (
     <div className="min-h-screen flex bg-slate-100">
@@ -96,7 +109,7 @@ const AdminLayout = () => {
         {/* Brand */}
         <div className="flex items-center gap-3 mb-10 px-2">
           <School className="text-indigo-400" />
-          <h2 className="text-xl font-semibold tracking-wide">SchoolEasy</h2>
+          <h2 className="text-xl font-semibold tracking-wide">Schoolio</h2>
         </div>
 
         <nav className="space-y-1 text-sm">
@@ -112,9 +125,19 @@ const AdminLayout = () => {
             <LayoutDashboard size={18} />
             Dashboard
           </NavLink>
+          <NavLink
+            to="/dashboard/settings/academic-years"
+            className={({ isActive }) =>
+              `flex items-center gap-3 px-3 py-2 rounded-lg ${
+                isActive ? "bg-indigo-600 text-white" : "hover:bg-slate-700/60"
+              }`
+            }
+          >
+            Academic Years
+          </NavLink>
 
           {/* Students */}
-          <button
+          {/* <button
             onClick={() => setOpenStudents(!openStudents)}
             className="w-full flex items-center justify-between px-3 py-2 rounded-lg hover:bg-slate-700/60 transition"
           >
@@ -134,7 +157,58 @@ const AdminLayout = () => {
                 Students Info
               </NavLink>
             </div>
-          )}
+          )} */}
+          {/* Students */}
+          <div>
+            <button
+              onClick={() => setOpenStudents(!openStudents)}
+              className="w-full flex items-center justify-between px-3 py-2 rounded-lg hover:bg-slate-700/60"
+            >
+              <span className="flex items-center gap-3">
+                <span>🎓</span>
+                <span>Students</span>
+              </span>
+              <span
+                className={`transition-transform ${
+                  openStudents ? "rotate-90" : ""
+                }`}
+              >
+                ▶
+              </span>
+            </button>
+
+            {openStudents && (
+              <div className="ml-6 mt-2 space-y-1 text-sm">
+                <NavLink
+                  to="/dashboard/students/add"
+                  className={({ isActive }) =>
+                    `block px-3 py-1 rounded ${
+                      isActive
+                        ? "bg-indigo-600 text-white"
+                        : "hover:bg-slate-700/50"
+                    }`
+                  }
+                >
+                  ➕ Add Student
+                </NavLink>
+
+                {/* Placeholder for next step */}
+
+                <NavLink
+                  to="/dashboard/students"
+                  className={({ isActive }) =>
+                    `block px-3 py-1 rounded ${
+                      isActive
+                        ? "bg-indigo-600 text-white"
+                        : "hover:bg-slate-700/50"
+                    }`
+                  }
+                >
+                  📋 Students List
+                </NavLink>
+              </div>
+            )}
+          </div>
 
           {/* Admission */}
           <button
@@ -194,9 +268,19 @@ const AdminLayout = () => {
                 Set Course Fees
               </NavLink>
 
-              <NavLink
+              {/* <NavLink
                 to="#"
                 className="block px-2 py-1 rounded hover:text-white opacity-70 cursor-not-allowed"
+              >
+                Fees Report
+              </NavLink> */}
+              <NavLink
+                to="/dashboard/fees/fees-report"
+                className={({ isActive }) =>
+                  `block px-2 py-1 rounded ${
+                    isActive ? "text-white font-medium" : "hover:text-white"
+                  }`
+                }
               >
                 Fees Report
               </NavLink>
@@ -242,6 +326,16 @@ const AdminLayout = () => {
               <p className="text-xs text-slate-500">School Dashboard</p>
             </div>
           </div>
+          {activeYear ? (
+            <span className="text-xs px-3 py-1 rounded-full bg-green-100 text-green-700">
+              Active Year: {activeYear.name}
+            </span>
+          ) : (
+            <span className="text-xs px-3 py-1 rounded-full bg-red-100 text-red-700">
+              No Active Academic Year
+            </span>
+          )}
+          {/* <AcademicYearSelector /> */}
 
           {/* Profile dropdown */}
           <div className="relative">

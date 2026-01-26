@@ -19,3 +19,10 @@ export const updateFees = (classId, payload) => {
     body: JSON.stringify(payload)
   });
 };
+
+export const getAllFees = () => {
+  return apiRequest("/fees", {
+    method: "GET"
+  });
+};
+

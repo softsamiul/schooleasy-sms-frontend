@@ -5,6 +5,7 @@ import {
   createFees,
   updateFees,
 } from "../../services/fees.service";
+import { getActiveAcademicYear } from "../../services/academicYear.service";
 
 const feeTypes = [
   "Admission Fee",
@@ -24,7 +25,11 @@ const SetCourseFees = () => {
   );
   const [isEdit, setIsEdit] = useState(false);
   const [loading, setLoading] = useState(false);
+  const [activeYear, setActiveYear] = useState(null);
 
+  useEffect(() => {
+    getActiveAcademicYear().then(setActiveYear);
+  }, []);
   // Load classes (admin classes – reuse existing endpoint if you want later)
   useEffect(() => {
     getPublicClasses("ABC123") // temp schoolCode, replace later
@@ -147,9 +152,20 @@ const SetCourseFees = () => {
         </div>
       )}
 
-      <button
+      {/* <button
         onClick={handleSubmit}
         className="mt-6 bg-indigo-600 text-white px-6 py-2 rounded hover:bg-indigo-700"
+      >
+        {isEdit ? "Update Fees" : "Save Fees"}
+      </button> */}
+      <button
+        onClick={handleSubmit}
+        disabled={!activeYear}
+        className={`mt-6 px-6 py-2 rounded ${
+          activeYear
+            ? "bg-indigo-600 text-white hover:bg-indigo-700"
+            : "bg-gray-300 cursor-not-allowed"
+        }`}
       >
         {isEdit ? "Update Fees" : "Save Fees"}
       </button>

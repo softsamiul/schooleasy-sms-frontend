@@ -8,6 +8,11 @@ import ProtectedRoute from "./components/ProtectedRoute";
 import AdminAdmissions from "./pages/admin/AdminAdmissions";
 import Home from "./components/Home/Home";
 import SetCourseFees from "./pages/admin/SetCourseFees";
+import FeesReport from "./pages/admin/FeesReports";
+import AcademicYears from "./pages/admin/AcademicYears";
+import AddStudent from "./pages/admin/AddStudent";
+import StudentsDashboard from "./pages/admin/StudentsDashboard";
+import StudentProfile from "./pages/admin/StudentProfile";
 
 function App() {
   return (
@@ -33,6 +38,11 @@ function App() {
           {/* /dashboard/admissions */}
           <Route path="admissions" element={<AdminAdmissions />} />
           <Route path="fees/set-course-fees" element={<SetCourseFees />} />
+          <Route path="fees/fees-report" element={<FeesReport />} />
+          <Route path="settings/academic-years" element={<AcademicYears />} />
+          <Route path="students/add" element={<AddStudent />} />
+          <Route path="students" element={<StudentsDashboard />} />
+          <Route path="students/:id" element={<StudentProfile />} />
         </Route>
       </Routes>
     </BrowserRouter>
